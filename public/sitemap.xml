@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO: Replace https://REPLACE_WITH_YOUR_DOMAIN with your deployed Vercel URL before indexing. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/resume</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/rupeepilot</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/rigkit-billing-software</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/ai-scholarship-assistant</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/dynamic-train-eta-prediction</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/akilan-notes</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/trustmart-ai</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/ninaivumap</loc>
+  </url>
+  <url>
+    <loc>https://REPLACE_WITH_YOUR_DOMAIN/projects/ip-sakti</loc>
+  </url>
+</urlset>

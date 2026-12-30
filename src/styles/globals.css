@@ -1,0 +1,294 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "./tokens.css";
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-surface: var(--bg-surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-ink: var(--accent-primary-ink);
+  --color-accent-secondary: var(--accent-secondary);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: clamp(0.9375rem, 0.91rem + 0.15vw, 1.0625rem);
+    line-height: 1.65;
+    overflow-x: clip;
+    transition: background-color 300ms var(--ease-cinematic), color 300ms var(--ease-cinematic);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: var(--text-on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary-glow);
+    outline-offset: 3px;
+  }
+
+  /* Subtle custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(161, 161, 170, 0.28);
+    border: 3px solid var(--bg-primary);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-primary);
+  }
+}
+
+/* Reusable visual primitives */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-display {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 10.5vw, 9.2rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.glass-panel {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-panel-strong {
+  background-color: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line-accent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-accent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 45%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 45%, #000 32%, transparent 100%);
+}
+
+/* Seamless radial/edge fade so the crimson-blazer portrait melts into obsidian backdrop */
+.hero-portrait-mask {
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 10%, #000 72%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 16%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 42%, #000 56%, rgba(0, 0, 0, 0.72) 74%, transparent 99%);
+}
+
+.dark .hero-portrait-rim {
+  filter: drop-shadow(0 0 46px rgba(225, 29, 72, 0.28)) drop-shadow(0 28px 60px rgba(0, 0, 0, 0.75));
+}
+
+.hero-portrait-rim {
+  filter: drop-shadow(0 24px 50px rgba(9, 9, 11, 0.16));
+}
+
+/* Subtle metallic scanline reveal for project showcase cards */
+.scanline-hover::after {
+  content: '';
+  position: absolute;
+  inset: -120% 0 auto 0;
+  height: 60%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 46, 76, 0.08) 50%,
+    transparent 100%
+  );
+  transform: translateY(0);
+  opacity: 0;
+  transition: transform 700ms var(--ease-cinematic), opacity 300ms ease;
+}
+
+.group:hover .scanline-hover::after {
+  transform: translateY(340%);
+  opacity: 1;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 120;
+  transform: translateY(-160%);
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent-primary);
+  color: var(--text-on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Pure CSS animated fallback grid for non-WebGL / reduced-motion */
+@keyframes crimson-grid-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 56px;
+  }
+}
+
+.css-perspective-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line-accent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-accent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform: perspective(680px) rotateX(68deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 96%);
+  animation: crimson-grid-scroll 3.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print basics for /resume and case studies */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #09090B !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  .no-print,
+  .skip-link,
+  .ambient-canvas-layer {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .glass-panel,
+  .glass-panel-strong {
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .print-sheet {
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    color: #09090B !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-muted {
+    color: #3F3F46 !important;
+  }
+
+  .print-accent {
+    color: #9F1239 !important;
+  }
+
+  .print-border {
+    border-color: #D4D4D8 !important;
+  }
+
+  a {
+    color: #09090B !important;
+    text-decoration: none !important;
+  }
+}
