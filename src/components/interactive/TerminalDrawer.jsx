@@ -148,6 +148,7 @@ export function TerminalDrawer() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={closeAll}
+          data-print-hide="true"
           className="fixed inset-0 z-[85] flex items-end justify-center bg-black/55 p-3 sm:p-6 backdrop-blur-sm no-print"
           role="dialog"
           aria-modal="true"

@@ -220,35 +220,158 @@
   }
 }
 
-/* Print basics for /resume and case studies */
+/* Bulletproof A4 multi-page print rules (Dark Mode & Light Mode safe) */
 @page {
-  size: A4;
-  margin: 14mm;
+  size: A4 portrait;
+  margin: 10mm 12mm;
 }
 
 @media print {
   html,
-  body {
+  body,
+  #root,
+  main,
+  #root > div:not(.no-print) {
     background: #FFFFFF !important;
     color: #09090B !important;
-    font-size: 11pt !important;
-    line-height: 1.45 !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  header,
-  footer,
-  .no-print,
-  .skip-link,
-  .ambient-canvas-layer {
-    display: none !important;
-  }
-
-  main {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    display: block !important;
+    transform: none !important;
+    opacity: 1 !important;
     padding: 0 !important;
     margin: 0 !important;
     max-width: 100% !important;
+    width: 100% !important;
+    font-size: 10pt !important;
+    line-height: 1.42 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all non-resume chrome, 3D canvas, overlays, cursor, and widgets */
+  .no-print,
+  header,
+  nav,
+  footer,
+  canvas,
+  .skip-link,
+  .ambient-canvas-layer,
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  /* Force crisp white-paper tokens inside #printable-resume even when .dark is set on <html> */
+  #printable-resume {
+    --bg-primary: #FFFFFF;
+    --bg-elevated: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --glass-bg: #FFFFFF;
+    --glass-bg-strong: #FFFFFF;
+    --glass-border: #E5E7EB;
+    --glass-border-hover: #D1D5DB;
+    --text-primary: #09090B;
+    --text-secondary: #374151;
+    --accent-primary: #BE123C;
+    --accent-primary-ink: #BE123C;
+    --accent-primary-border: #BE123C;
+    --accent-secondary: #BE123C;
+
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    color: #09090B !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Prevent GSAP/Framer opacity:0 or offscreen transforms from hiding sections */
+  #printable-resume,
+  #printable-resume * {
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #printable-resume *:not(.print-portrait-crop) {
+    transform: none !important;
+  }
+
+  /* Preserve clean top-anchored crop on the headshot inside print PDFs */
+  #printable-resume .print-portrait-crop {
+    transform: scale(1.08) !important;
+    transform-origin: top center !important;
+  }
+
+  #printable-resume .resume-header {
+    border-bottom: 1px solid #E5E7EB !important;
+    padding-bottom: 12pt !important;
+  }
+
+  #printable-resume .resume-photo-frame {
+    border: 1px solid #D1D5DB !important;
+    background: #FFFFFF !important;
+    overflow: hidden !important;
+    border-radius: 10pt !important;
+    width: 72pt !important;
+    height: 72pt !important;
+  }
+
+  #printable-resume h1,
+  #printable-resume h3,
+  #printable-resume strong {
+    color: #09090B !important;
+  }
+
+  #printable-resume .resume-heading,
+  #printable-resume .resume-accent {
+    color: #BE123C !important;
+  }
+
+  #printable-resume .resume-heading {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+    padding-bottom: 2pt !important;
+    border-bottom: 0.75pt solid #F3F4F6 !important;
+  }
+
+  #printable-resume .resume-body,
+  #printable-resume .resume-muted,
+  #printable-resume .resume-link,
+  #printable-resume a {
+    color: #374151 !important;
+    text-decoration: none !important;
+  }
+
+  #printable-resume .resume-item {
+    border-left: 2pt solid #BE123C !important;
+  }
+
+  #printable-resume .resume-section {
+    margin-top: 13pt !important;
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .glass-panel,
@@ -259,36 +382,5 @@
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow: none !important;
-    padding: 0 !important;
-  }
-
-  .print-sheet {
-    border: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    background: #FFFFFF !important;
-    color: #09090B !important;
-  }
-
-  .print-avoid-break {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .print-muted {
-    color: #3F3F46 !important;
-  }
-
-  .print-accent {
-    color: #9F1239 !important;
-  }
-
-  .print-border {
-    border-color: #D4D4D8 !important;
-  }
-
-  a {
-    color: #09090B !important;
-    text-decoration: none !important;
   }
 }

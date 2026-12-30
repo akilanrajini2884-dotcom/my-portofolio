@@ -80,7 +80,7 @@ export function CustomCursor() {
   if (!enabled) return null
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[110] no-print">
+    <div aria-hidden="true" data-print-hide="true" className="pointer-events-none fixed inset-0 z-[110] no-print">
       <div
         ref={ringRef}
         style={{

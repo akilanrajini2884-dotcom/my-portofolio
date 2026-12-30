@@ -18,7 +18,7 @@ export function ResumeSection() {
   const hasRealPdf = pdfStatus === 'available'
 
   const handlePrintRedirect = () => {
-    navigate('/resume', { state: { autoPrint: true } })
+    navigate('/resume?print=true')
   }
 
   return (

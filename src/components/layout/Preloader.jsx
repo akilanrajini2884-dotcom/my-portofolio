@@ -51,6 +51,7 @@ export function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          data-print-hide="true"
           className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[var(--bg-primary)] px-6 no-print"
           role="status"
           aria-label={`Loading ${profile.name} portfolio`}

@@ -6,7 +6,10 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative border-t border-[var(--glass-border)] bg-[var(--bg-primary)] no-print">
+    <footer
+      data-print-hide="true"
+      className="relative border-t border-[var(--glass-border)] bg-[var(--bg-primary)] no-print"
+    >
       <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-6 py-12 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
           {/* Identity */}

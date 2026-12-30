@@ -144,6 +144,7 @@ export function ChatbotDrawer() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={closeAll}
+          data-print-hide="true"
           className="fixed inset-0 z-[85] flex items-end sm:items-end justify-end bg-black/45 p-3 sm:p-6 backdrop-blur-sm no-print"
           role="dialog"
           aria-modal="true"

@@ -77,6 +77,7 @@ export function Navbar() {
 
   return (
     <header
+      data-print-hide="true"
       className={cn(
         'fixed top-0 left-0 right-0 z-[60] transition-all duration-300 no-print',
         scrolled ? 'py-2.5' : 'py-4'

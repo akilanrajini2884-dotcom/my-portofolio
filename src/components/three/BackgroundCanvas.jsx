@@ -81,7 +81,10 @@ export default function BackgroundCanvas() {
 
   if (!webglReady || contextLost || prefersReducedMotion) {
     return (
-      <div className="ambient-canvas-layer pointer-events-none fixed inset-0 z-0 no-print">
+      <div
+        data-print-hide="true"
+        className="ambient-canvas-layer pointer-events-none fixed inset-0 z-0 no-print"
+      >
         <WebGLFallback />
       </div>
     )
@@ -90,6 +93,7 @@ export default function BackgroundCanvas() {
   return (
     <div
       aria-hidden="true"
+      data-print-hide="true"
       className="ambient-canvas-layer pointer-events-none fixed inset-0 z-0 overflow-hidden no-print"
     >
       <ThreeErrorBoundary>

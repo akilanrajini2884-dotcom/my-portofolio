@@ -38,6 +38,7 @@ export function MobileMenu() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
+          data-print-hide="true"
           className="fixed inset-0 z-[80] bg-[var(--bg-primary)]/92 backdrop-blur-2xl lg:hidden no-print"
           role="dialog"
           aria-modal="true"

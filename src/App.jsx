@@ -37,7 +37,10 @@ function DeferredBackdrop() {
 
   if (!ready || prefersReducedMotion) {
     return (
-      <div className="ambient-canvas-layer pointer-events-none fixed inset-0 z-0 no-print">
+      <div
+        data-print-hide="true"
+        className="ambient-canvas-layer pointer-events-none fixed inset-0 z-0 no-print"
+      >
         <WebGLFallback />
       </div>
     )
@@ -46,7 +49,10 @@ function DeferredBackdrop() {
   return (
     <Suspense
       fallback={
-        <div className="ambient-canvas-layer pointer-events-none fixed inset-0 z-0 no-print">
+        <div
+          data-print-hide="true"
+          className="ambient-canvas-layer pointer-events-none fixed inset-0 z-0 no-print"
+        >
           <WebGLFallback />
         </div>
       }
@@ -98,7 +104,7 @@ export default function App() {
       <ThemeProvider>
         <OverlayProvider>
           <BrowserRouter>
-            <a href="#main-content" className="skip-link">
+            <a href="#main-content" data-print-hide="true" className="skip-link no-print">
               Skip to content
             </a>
             <DeferredBackdrop />
@@ -111,7 +117,7 @@ export default function App() {
 
             <AnimatedRoutes />
 
-            <div className="relative z-10">
+            <div data-print-hide="true" className="relative z-10 no-print">
               <Footer />
             </div>
           </BrowserRouter>
